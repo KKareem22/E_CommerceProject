@@ -1,4 +1,6 @@
 
+using E_CommerceProject.Infrastructure;
+
 namespace E_CommerceProject.API
 {
     public class Program
@@ -10,6 +12,7 @@ namespace E_CommerceProject.API
             // Add services to the container.
 
             builder.Services.AddControllers();
+            builder.Services.AddInftastructureServices(builder.Configuration);
             // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
             builder.Services.AddEndpointsApiExplorer();
             builder.Services.AddSwaggerGen();
