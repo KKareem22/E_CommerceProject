@@ -1,0 +1,13 @@
+﻿using E_CommerceProject.Domain.Common;
+
+namespace E_CommerceProject.Domain.Contracts
+{
+    public interface IGenericRepository<TEntity,TKey> where TEntity : BaseEntity<TKey>
+    {
+        void Add(TEntity entity);
+        void Update(TEntity entity);
+        void Remove(TEntity entity);
+        Task<IReadOnlyList<TEntity>> GetAllAsync(CancellationToken ct = default);
+        Task<TEntity?> GetByIdAsync(TKey id, CancellationToken ct = default);
+    }
+}
